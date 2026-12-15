@@ -1,0 +1,28 @@
+[
+  {
+    "id": "structured-json-smoke-test",
+    "prompt": "Return a readiness object.",
+    "expected_contains": ["READY"],
+    "expected_json_schema": {
+      "type": "object",
+      "required": ["status", "count", "message"],
+      "properties": {
+        "status": {"type": "string"},
+        "count": {"type": "integer"},
+        "message": {"type": "string"}
+      }
+    },
+    "expected_tool_calls": []
+  },
+  {
+    "id": "tool-log-smoke-test",
+    "prompt": "[[tool:candidate_profile.lookup]] Record this mock tool event.",
+    "expected_contains": ["READY"],
+    "expected_json_schema": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {"status": {"const": "ok"}}
+    },
+    "expected_tool_calls": ["candidate_profile.lookup"]
+  }
+]
